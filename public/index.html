@@ -1,0 +1,191 @@
+
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>CONVERSOR PRO</title>
+  <meta name="theme-color" content="#0F1114"/>
+  <link rel="icon" href="./icon.png"/>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body class="theme-dark">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="menu">☰</button>
+    <h1>CONVERSOR <b>PRO</b></h1>
+    <button id="editBtn" class="icon-btn" aria-label="editar">✎</button>
+  </header>
+
+  <div id="timeBar" class="updated">Atualizado: —</div>
+
+  <!-- ====== CONVERSOR ====== -->
+  <main id="page-conversor" class="page active">
+    <!-- BASE (USD no topo) -->
+    <section class="base-row">
+      <div class="left">
+        <img id="baseFlag" class="flag" src="https://flagcdn.com/w40/us.png" alt="US"/>
+        <div class="code"><span class="label" id="baseCodeLbl">USD</span><span class="arrow">▾</span></div>
+      </div>
+      <input id="baseAmount" type="text" inputmode="decimal" value="1"/>
+    </section>
+
+    <!-- LISTA (BRL + criptos) -->
+    <section id="list" class="list">
+      <div class="row" data-code="BRL">
+        <button class="drag" aria-hidden="true">≡</button>
+        <div class="left">
+          <img class="flag" src="https://flagcdn.com/w40/br.png" alt="BR"/>
+          <div class="code"><span class="label">BRL</span><span class="arrow">▾</span></div>
+        </div>
+        <div class="value" id="val-BRL">—</div>
+        <button class="spark">📈</button>
+      </div>
+      <div class="row" data-code="BTC">
+        <button class="drag" aria-hidden="true">≡</button>
+        <div class="left"><img class="crypto" src="https://cryptologos.cc/logos/bitcoin-btc-logo.png?v=032" alt="BTC"/><div class="code"><span class="label">BTC</span></div></div>
+        <div class="value" id="val-BTC">—</div>
+        <button class="spark">📈</button>
+      </div>
+      <div class="row" data-code="ETH">
+        <button class="drag" aria-hidden="true">≡</button>
+        <div class="left"><img class="crypto" src="https://cryptologos.cc/logos/ethereum-eth-logo.png?v=032" alt="ETH"/><div class="code"><span class="label">ETH</span></div></div>
+        <div class="value" id="val-ETH">—</div>
+        <button class="spark">📈</button>
+      </div>
+      <div class="row" data-code="SOL">
+        <button class="drag" aria-hidden="true">≡</button>
+        <div class="left"><img class="crypto" src="https://cryptologos.cc/logos/solana-sol-logo.png?v=032" alt="SOL"/><div class="code"><span class="label">SOL</span></div></div>
+        <div class="value" id="val-SOL">—</div>
+        <button class="spark">📈</button>
+      </div>
+      <div class="row" data-code="MATIC">
+        <button class="drag" aria-hidden="true">≡</button>
+        <div class="left"><img class="crypto" src="https://cryptologos.cc/logos/polygon-matic-logo.png?v=032" alt="MATIC"/><div class="code"><span class="label">MATIC</span></div></div>
+        <div class="value" id="val-MATIC">—</div>
+        <button class="spark">📈</button>
+      </div>
+      <div class="row" data-code="BNB">
+        <button class="drag" aria-hidden="true">≡</button>
+        <div class="left"><img class="crypto" src="https://cryptologos.cc/logos/binance-coin-bnb-logo.png?v=032" alt="BNB"/><div class="code"><span class="label">BNB</span></div></div>
+        <div class="value" id="val-BNB">—</div>
+        <button class="spark">📈</button>
+      </div>
+
+      <button id="addBtn" class="add-btn"><span class="plus">＋</span> Adicionar moeda</button>
+    </section>
+
+    <!-- FAB somar -->
+    <button id="fabSum" class="fab" aria-label="Somar">⊕</button>
+
+    <!-- Bottom sheet: escolher moeda/cripto para somar -->
+    <section id="sheet" class="sheet" aria-hidden="true">
+      <header>
+        <h3>Somar valor de…</h3>
+        <button id="closeSheet" class="icon-btn">✕</button>
+      </header>
+      <div class="sheet-list">
+        <button data-sum="BRL">BRL</button>
+        <button data-sum="USD">USD</button>
+        <button data-sum="BTC">BTC</button>
+        <button data-sum="ETH">ETH</button>
+        <button data-sum="SOL">SOL</button>
+        <button data-sum="MATIC">MATIC</button>
+        <button data-sum="BNB">BNB</button>
+      </div>
+    </section>
+
+    <!-- TECLADO (home) -->
+    <section class="keypad">
+      <button data-k="C" class="c">C</button>
+      <button data-k="7">7</button>
+      <button data-k="8">8</button>
+      <button data-k="9">9</button>
+
+      <button data-k="R" class="rotate">↺</button>
+      <button data-k="4">4</button>
+      <button data-k="5">5</button>
+      <button data-k="6">6</button>
+
+      <button data-k="OP" class="ops">+ − × ÷</button>
+      <button data-k="1">1</button>
+      <button data-k="2">2</button>
+      <button data-k="3">3</button>
+
+      <button data-k="0" class="wide">0</button>
+      <button data-k=",">,</button>
+      <button data-k="B" class="bk">⌫</button>
+    </section>
+  </main>
+
+  <!-- CALCULADORA (BRL) com '=' e OK -->
+  <main id="page-calc" class="page">
+    <header class="subbar">
+      <button id="backCalc" class="icon-btn">←</button>
+      <h2>Calculadora (BRL)</h2>
+    </header>
+    <section class="calc-panel">
+      <div id="calcDisplay" class="calc-display">1</div>
+      <div class="calc-pad">
+        <button data-c="C" class="c">C</button>
+        <button data-c="%">%</button>
+        <button data-c="~">+/−</button>
+        <button data-c="/">÷</button>
+
+        <button data-c="7">7</button>
+        <button data-c="8">8</button>
+        <button data-c="9">9</button>
+        <button data-c="*">×</button>
+
+        <button data-c="4">4</button>
+        <button data-c="5">5</button>
+        <button data-c="6">6</button>
+        <button data-c="-">−</button>
+
+        <button data-c="1">1</button>
+        <button data-c="2">2</button>
+        <button data-c="3">3</button>
+        <button data-c="+">+</button>
+
+        <button data-c="0" class="wide">0</button>
+        <button data-c=",">,</button>
+        <button data-c="B" class="bk">⌫</button>
+        <button data-c="=" class="eq">=</button>
+        <button id="okCalc" class="ok">OK</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- NAV INFERIOR -->
+  <nav class="bottom">
+    <button data-nav="conversor" class="active">Conversor</button>
+    <button data-nav="graficos">Gráficos</button>
+    <button data-nav="scanner">Scanner de preço</button>
+    <button data-nav="minhataxa">Minha taxa</button>
+  </nav>
+
+  <!-- MENU LATERAL / DRAWER -->
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <ul>
+      <li data-open="widgets">Widgets</li>
+      <li data-open="settings">Configurações</li>
+      <li data-open="themes">Temas</li>
+      <li data-open="exchange">Taxas de câmbio</li>
+      <li data-open="feedback">Enviar a opinião</li>
+    </ul>
+  </aside>
+
+  <!-- MODAL genérico -->
+  <section id="modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <header><h3 id="modalTitle">Título</h3><button id="closeModal" class="icon-btn">✕</button></header>
+      <div id="modalBody" class="modal-body">—</div>
+      <footer class="modal-actions">
+        <button id="modalPrimary" class="btn-primary" hidden>OK</button>
+      </footer>
+    </div>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>
